@@ -17,47 +17,38 @@ const setCharacter = (
   loader.setDRACOLoader(dracoLoader);
 
   const loadCharacter = () => {
-    return new Promise<GLTF | null>(async (resolve, reject) => {
+    return (async (): Promise<GLTF | null> => {
       try {
         const encryptedBlob = await decryptFile(
           `${basePath}models/character.enc`,
           "Character3D#@"
         );
         const blobUrl = URL.createObjectURL(new Blob([encryptedBlob]));
+        const gltf = await loader.loadAsync(blobUrl).finally(() => URL.revokeObjectURL(blobUrl));
 
-        let character: THREE.Object3D;
-        loader.load(
-          blobUrl,
-          async (gltf) => {
-            character = gltf.scene;
-            applyAayushTraits(character);
-            await renderer.compileAsync(character, camera, scene);
-            character.traverse((child: any) => {
-              if (child.isMesh) {
-                const mesh = child as THREE.Mesh;
-                child.castShadow = true;
-                child.receiveShadow = true;
-                mesh.frustumCulled = true;
-              }
-            });
-            resolve(gltf);
-            setCharTimeline(character, camera);
-            setAllTimeline();
-            character!.getObjectByName("footR")!.position.y = 3.36;
-            character!.getObjectByName("footL")!.position.y = 3.36;
-            dracoLoader.dispose();
-          },
-          undefined,
-          (error) => {
-            console.error("Error loading GLTF model:", error);
-            reject(error);
+        const character = gltf.scene;
+        applyAayushTraits(character);
+        await renderer.compileAsync(character, camera, scene);
+        character.traverse((child) => {
+          if ((child as THREE.Mesh).isMesh) {
+            child.castShadow = true;
+            child.receiveShadow = true;
+            child.frustumCulled = true;
           }
-        );
+        });
+        setCharTimeline(character, camera);
+        setAllTimeline();
+        for (const foot of ["footR", "footL"]) {
+          const bone = character.getObjectByName(foot);
+          if (bone) bone.position.y = 3.36;
+        }
+        dracoLoader.dispose();
+        return gltf;
       } catch (err) {
-        reject(err);
-        console.error(err);
+        console.error("Error loading GLTF model:", err);
+        throw err;
       }
-    });
+    })();
   };
 
   return { loadCharacter };

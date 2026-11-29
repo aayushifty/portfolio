@@ -16,13 +16,16 @@ const Landing = ({ children }: PropsWithChildren) => {
           </div>
           <div className="landing-info">
             <h3>Systems &amp; AI</h3>
+            {/* Animated words are split per-char by GSAP; screen readers get the sr-only text instead */}
             <h2 className="landing-info-h2">
-              <div className="landing-h2-1">Developer</div>
-              <div className="landing-h2-2">Innovator</div>
+              <span className="sr-only">Developer and Innovator</span>
+              <span className="landing-h2-1" aria-hidden="true">Developer</span>
+              <span className="landing-h2-2" aria-hidden="true">Innovator</span>
             </h2>
             <h2>
-              <div className="landing-h2-info">Athlete</div>
-              <div className="landing-h2-info-1">Musician</div>
+              <span className="sr-only">Athlete and Musician</span>
+              <span className="landing-h2-info" aria-hidden="true">Athlete</span>
+              <span className="landing-h2-info-1" aria-hidden="true">Musician</span>
             </h2>
           </div>
         </div>

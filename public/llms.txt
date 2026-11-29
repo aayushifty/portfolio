@@ -1,0 +1,17 @@
+# Aayush Bhatta — Portfolio
+
+> Interactive 3D portfolio of Aayush Bhatta (@aayushifty): Grade 12 systems and local-AI engineer, athlete and musician based in Kathmandu, Nepal. Focus areas: offline-first AI, computer vision and embedded IoT.
+
+## Site
+
+- [Portfolio](https://aayushbhatta230-ux.github.io/portfolio/): about, career, projects, tech stack and contact
+- [GitHub](https://github.com/aayushbhatta230-ux): all source code
+
+## Projects
+
+- [JARVIS AI Assistant](https://github.com/aayushbhatta230-ux/jarvis-ai-agent): autonomous voice assistant on local LLMs (Python, Ollama, Llama 3.2, FastAPI)
+- [AETHER Overlay](https://github.com/aayushbhatta230-ux/aether-overlay): ambient local-AI desktop overlay with PII redaction (Python, Ollama, SQLite)
+- [Trinity Teaching](https://github.com/aayushbhatta230-ux/trinity-teaching-app): offline-first classroom presentation platform (Electron, Android, Windows)
+- [HandChord](https://github.com/aayushbhatta230-ux/handchord): play music with hand gestures (MediaPipe, Web Audio API)
+- [KrishiTrust](https://github.com/aayushbhatta230-ux/krishitrust): agricultural IoT telematics (React 19, ESP32, Leaflet)
+- [Ullens Idea Lab](https://github.com/aayushbhatta230-ux/ullens-idea-lab): multi-agent research swarm (Python, SSE)

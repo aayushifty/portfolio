@@ -2,6 +2,8 @@ import * as THREE from "three";
 import { RGBELoader } from "three-stdlib";
 import { gsap } from "gsap";
 
+export type ScreenMesh = THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>;
+
 const setLighting = (scene: THREE.Scene) => {
   // Balanced warm key light to illuminate face naturally without blowout
   const keyLight = new THREE.DirectionalLight(0xffeedd, 0);
@@ -37,7 +39,7 @@ const setLighting = (scene: THREE.Scene) => {
       scene.environmentRotation.set(5.76, 85.85, 1);
     });
 
-  function setPointLight(screenLight: any) {
+  function setPointLight(screenLight: ScreenMesh | null) {
     if (screenLight && screenLight.material && screenLight.material.opacity > 0.9) {
       pointLight.intensity = screenLight.material.emissiveIntensity * 20;
     } else {

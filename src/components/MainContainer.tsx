@@ -1,4 +1,4 @@
-import { PropsWithChildren, useEffect } from "react";
+import { PropsWithChildren, Suspense, lazy, useEffect, useRef, useState } from "react";
 import About from "./About";
 import Career from "./Career";
 import Contact from "./Contact";
@@ -8,9 +8,29 @@ import Navbar from "./Navbar";
 import SocialIcons from "./SocialIcons";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
-import TechStack from "./TechStack";
 import setSplitText from "./utils/splitText";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+// r3f + rapier (~2.4 MB) is only used here; keep it off the critical path
+const TechStack = lazy(() => import("./TechStack"));
+
+// Fetch the chunk only once the section is within ~1 viewport, so it never competes with the character model
+const DeferredTechStack = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !("IntersectionObserver" in window)) return setNear(true);
+    const io = new IntersectionObserver(
+      ([entry]) => entry.isIntersecting && setNear(true),
+      { rootMargin: "100% 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const placeholder = <div className="techstack" ref={ref} />;
+  return near ? <Suspense fallback={placeholder}><TechStack /></Suspense> : placeholder;
+};
 
 const MainContainer = ({ children }: PropsWithChildren) => {
   useEffect(() => {
@@ -42,7 +62,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
             <WhatIDo />
             <Career />
             <Work />
-            <TechStack />
+            <DeferredTechStack />
             <Contact />
           </div>
         </div>

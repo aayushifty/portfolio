@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import setCharacter from "./utils/character";
-import setLighting from "./utils/lighting";
+import setLighting, { type ScreenMesh } from "./utils/lighting";
 import { useLoading } from "../../context/LoadingProvider";
 import handleResize from "./utils/resizeUtils";
 import {
@@ -23,8 +23,8 @@ const Scene = () => {
     if (!canvasDiv.current) return;
 
     let isCancelled = false;
-    let rect = canvasDiv.current.getBoundingClientRect();
-    let container = { width: rect.width, height: rect.height };
+    const rect = canvasDiv.current.getBoundingClientRect();
+    const container = { width: rect.width, height: rect.height };
     const aspect = container.width / container.height;
     const scene = new THREE.Scene();
 
@@ -46,22 +46,22 @@ const Scene = () => {
     camera.updateProjectionMatrix();
 
     let headBone: THREE.Object3D | null = null;
-    let screenLight: any | null = null;
+    let screenLight: ScreenMesh | null = null;
     let mixer: THREE.AnimationMixer;
 
     const clock = new THREE.Clock();
 
     const light = setLighting(scene);
-    let progress = setProgress((value) => setLoading(value));
+    const progress = setProgress((value) => setLoading(value));
     const { loadCharacter } = setCharacter(renderer, scene, camera);
 
     loadCharacter().then((gltf) => {
       if (isCancelled || !gltf) return;
 
       const animations = setAnimations(gltf);
-      hoverDivRef.current && animations.hover(gltf, hoverDivRef.current);
+      if (hoverDivRef.current) animations.hover(gltf, hoverDivRef.current);
       mixer = animations.mixer;
-      let loadedChar = gltf.scene;
+      const loadedChar = gltf.scene;
       setChar(loadedChar);
 
       // Ensure no leftover or duplicate characters exist in the scene
@@ -74,7 +74,7 @@ const Scene = () => {
       scene.add(loadedChar);
 
       headBone = loadedChar.getObjectByName("spine006") || null;
-      screenLight = loadedChar.getObjectByName("screenlight") || null;
+      screenLight = (loadedChar.getObjectByName("screenlight") as ScreenMesh | undefined) ?? null;
       progress.loaded().then(() => {
         setTimeout(() => {
           if (!isCancelled) {

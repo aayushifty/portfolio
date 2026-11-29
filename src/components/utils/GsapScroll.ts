@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import gsap from "gsap";
+import type { ScreenMesh } from "../Character/utils/lighting";
 
 export function setCharTimeline(
   character: THREE.Object3D<THREE.Object3DEventMap> | null,
@@ -36,10 +37,12 @@ export function setCharTimeline(
       invalidateOnRefresh: true,
     },
   });
-  let screenLight: any, monitor: any;
-  character?.children.forEach((object: any) => {
+  let screenLight!: ScreenMesh, monitor!: ScreenMesh;
+  character?.children.forEach((obj) => {
+    const object = obj as ScreenMesh;
     if (object.name === "Plane004") {
-      object.children.forEach((child: any) => {
+      object.children.forEach((c) => {
+        const child = c as ScreenMesh;
         child.material.transparent = true;
         child.material.opacity = 0;
         if (child.material.name === "Material.027") {
@@ -60,7 +63,7 @@ export function setCharTimeline(
       screenLight = object;
     }
   });
-  let neckBone = character?.getObjectByName("spine005");
+  const neckBone = character?.getObjectByName("spine005");
   const isDesktop = window.innerWidth > 1024;
   if (character) {
     if (isDesktop) {

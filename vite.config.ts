@@ -10,7 +10,6 @@ export default defineConfig({
       output: {
         manualChunks: {
           "vendor-three": ["three", "three-stdlib"],
-          "vendor-r3f": ["@react-three/fiber", "@react-three/drei", "@react-three/rapier"],
           "vendor-gsap": ["gsap", "@gsap/react"],
           "vendor-react": ["react", "react-dom", "react-icons"]
         }

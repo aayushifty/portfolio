@@ -194,7 +194,8 @@ export function applyAayushTraits(character: THREE.Object3D) {
     roughness: 0.5,
   });
 
-  character.traverse((child: any) => {
+  character.traverse((obj) => {
+    const child = obj as THREE.Mesh<THREE.BufferGeometry, THREE.Material>;
     if (child.isMesh) {
       const name = (child.name || "").toLowerCase();
       const parentName = (child.parent?.name || "").toLowerCase();
